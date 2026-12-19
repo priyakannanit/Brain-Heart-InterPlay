@@ -1,26 +1,25 @@
-BRAIN–HEART INTERPLAY — RUN SUMMARY
-==========================================================
+BRAIN–HEART INTERPLAY | RUN SUMMARY
 
-Generated: 2026-12-19T00:32:20
+MODEL ACCURACY (%)
+EEG-only CNN: 82.21
+ECG-only CNN: 85.62
+EEG + ECG Fusion CNN: 95.00
 
-DATA SOURCE: Hardcoded paper-reference values supplied in the project.
-MODEL ACCURACY (PAPER REFERENCE)
-  EEG-only CNN: 82.21%
-  ECG-only CNN: 85.62%
-  EEG + ECG Fusion CNN: 95.00%
+VAD ACCURACY (%)
+Valence: 95.0
+Arousal: 95.1
+Dominance: 94.3
 
-VAD METRICS (PAPER REFERENCE)
-  Valence: Accuracy=95.0%, Precision=94.2%, Recall=94.8%, Specificity=95.3%, F1-score=94.5%, AUC=96.1%
-  Arousal: Accuracy=95.1%, Precision=94.6%, Recall=95.0%, Specificity=95.5%, F1-score=94.8%, AUC=96.4%
-  Dominance: Accuracy=94.3%, Precision=93.8%, Recall=94.1%, Specificity=94.7%, F1-score=93.9%, AUC=95.6%
-  Average: Accuracy=94.8%, Precision=94.2%, Recall=94.6%, Specificity=95.1%, F1-score=94.4%, AUC=96.0%
+OVERALL METRICS (%)
+Accuracy: 94.8
+Precision: 94.2
+Recall: 94.6
+Specificity: 95.1
+F1-score: 94.4
+AUC: 96.0
 
-WINDOW ACCURACY (REFERENCE VALUES — VERIFY AGAINST PAPER)
-  30 seconds: 95.0%
-  20 seconds: 94.2%
-  10 seconds: 93.4%
-  1 second: 92.1%
-
-DIAGNOSTIC FIGURES: Confusion matrices and ROC curves in this package are illustrative synthetic visualizations.
-They are not calculated from class-wise paper counts, actual predictions, or DREAMER data.
-Do not report illustrative counts/curves as experimental findings.
+METHODOLOGY AND INTERPRETATION
+This reporting run uses aggregate values configured in data/metrics.py. It does not load DREAMER.mat, train a neural network, or run model inference.
+The available inputs do not include sample-level true labels, predicted labels, or prediction probabilities.
+Confusion-matrix counts are illustrative allocations constructed to match aggregate accuracy. ROC curves are mathematical illustrations shaped using aggregate AUC.
+These plots are not empirical model-evaluation outputs. For genuine evaluation, provide y_true, y_pred, and y_score arrays from a trained model.

@@ -1,37 +1,39 @@
-# Brain–Heart Interplay 
+# Brain–Heart Interplay
 
-A modular, offline Python project that displays reference values transcribed from the research paper and generates tables, charts, reports, and clearly labelled illustrative diagnostic figures.
-
-
+A modular Python reporting project for EEG, ECG, multimodal fusion and Valence–Arousal–Dominance (VAD) performance summaries. It generates publication-style PNG charts, CSV tables, an Excel workbook and text reports.
 
 ## Features
 
-- Separate EEG-only, ECG-only, and EEG+ECG fusion accuracy table.
-- Valence, Arousal, Dominance metric table.
-- Master CSV table and browser-viewable HTML dashboard.
-- Separate SVG charts for accuracy, VAD metrics, and signal-window reference values.
-- Illustrative confusion-matrix layouts and ROC curve examples, prominently marked synthetic.
-- Text reports documenting the data source and limitations.
-- No external Python dependencies; uses the Python standard library only.
+- EEG-only, ECG-only and EEG + ECG model comparison.
+- Valence, Arousal and Dominance performance summaries.
+- Accuracy, precision, recall, specificity, F1-score and AUC tables.
+- Confusion-matrix and ROC visualizations.
+- PNG, CSV, XLSX and TXT outputs.
+- Automatic cleanup and regeneration of output files on each run.
+
+## Methodology and result interpretation
+
+The current reporting configuration uses aggregate summary metrics stored in `data/metrics.py`. This reporting utility does not load the DREAMER dataset, train a CNN, or perform inference. The supplied aggregate metrics do not contain sample-level ground-truth labels, predicted labels, class-wise counts, or prediction probabilities. Consequently, the confusion-matrix counts are illustrative allocations and the ROC curves are mathematical illustrations shaped from aggregate AUC. They must not be represented as actual model predictions or empirical evaluation results.
+
+For genuine evaluation figures, integrate the trained model and provide `y_true`, `y_pred`, and `y_score` arrays. The visualization modules can then be adapted to calculate confusion matrices and ROC curves directly from those predictions.
 
 ## Project structure
 
 ```text
-Brain_Heart_Interplay_Paper_Reference/
+Brain_Heart_Interplay_Project/
 ├── main.py
 ├── config.py
 ├── requirements.txt
 ├── README.md
-├── .gitignore
 ├── data/
-│   └── paper_reference_values.py
+│   └── metrics.py
 ├── src/
-│   ├── console.py
-│   ├── table_builder.py
-│   ├── svg_charts.py
-│   ├── demo_diagnostics.py
-│   ├── report_builder.py
-│   └── pipeline.py
+│   ├── charts.py
+│   ├── diagnostics.py
+│   ├── graphics.py
+│   ├── pipeline.py
+│   ├── reports.py
+│   └── tables.py
 └── outputs/
     ├── tables/
     ├── graphs/
@@ -40,72 +42,30 @@ Brain_Heart_Interplay_Paper_Reference/
     └── reports/
 ```
 
-## Requirements
-
-- Windows 10/11, Linux, or macOS
-- Python 3.9+
-
-
-SVG charts can be opened in any modern browser and inserted into reports or presentations. CSV files open in Excel.
-
-## Run on Windows
-
-Open CMD in this folder:
+## Windows installation and execution
 
 ```bat
-python --version
 python -m venv venv
 venv\Scripts\activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
 python main.py
 ```
 
-`requirements.txt` is intentionally empty apart from its explanatory comment. This also avoids the Matplotlib wheel/compiler issue encountered in some 32-bit Python environments.
+## Generated outputs
 
-## Run in Google Colab
+- `outputs/tables/`: CSV, PNG and XLSX performance tables.
+- `outputs/graphs/`: model accuracy, VAD and overall metric graphs.
+- `outputs/confusion_matrices/`: individual and combined visualizations.
+- `outputs/roc_curves/`: overall and VAD ROC visualizations.
+- `outputs/reports/`: run summary and methodology notes.
 
-Upload/extract the project folder, then:
+## GitHub update
 
-```python
-%cd /content/Brain_Heart_Interplay_Paper_Reference
-!python main.py
-```
-
-## Outputs
-
-- `outputs/tables/01_model_accuracy.csv`
-- `outputs/tables/02_vad_metrics.csv`
-- `outputs/tables/03_window_accuracy.csv`
-- `outputs/tables/04_master_results.csv`
-- `outputs/tables/results_dashboard.html`
-- `outputs/graphs/*.svg`
-- `outputs/confusion_matrices/*_illustrative.svg`
-- `outputs/roc_curves/*_illustrative_roc.svg`
-- `outputs/reports/run_summary.txt`
-- `outputs/reports/methodology_and_limitations.txt`
-
-## Reference values currently encoded
-
-- EEG-only CNN accuracy: 82.21%
-- ECG-only CNN accuracy: 85.62%
-- Combined EEG + ECG CNN accuracy: 95.00%
-- Average VAD metrics: accuracy 94.8%, precision 94.2%, recall 94.6%, specificity 95.1%, F1-score 94.4%, AUC 96.0%.
-
-The per-dimension VAD values and signal-window values are stored in `data/paper_reference_values.py`. Verify all entries against the final paper before academic use; values previously supplied in the earlier demo may need source-table confirmation.
-
-## GitHub upload
+Copy the updated files into the existing repository while preserving its `.git` directory and local virtual environment. Then run:
 
 ```bash
-git init
 git add .
-git commit -m "Add Project "
-git branch -M main
-git remote add origin https://github.com/USERNAME/REPOSITORY.git
-git push -u origin main
+git commit -m "Refresh performance reporting and visualizations"
+git push origin main
 ```
-
-Replace `USERNAME/REPOSITORY` with your GitHub repository details.
-
-## License
-
-Add the license required by your institution or project owner before public distribution.
-"# Brain-Heart-InterPlay" 

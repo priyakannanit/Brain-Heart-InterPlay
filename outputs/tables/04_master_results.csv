@@ -1,28 +1,13 @@
-﻿Model / VAD dimension,Metric,Value (%),Source type
-EEG-only CNN,Accuracy,82.21,Paper-reported
-ECG-only CNN,Accuracy,85.62,Paper-reported
-EEG + ECG Fusion CNN,Accuracy,95.0,Paper-reported
-Valence,Accuracy,95.0,Paper-reported
-Valence,Precision,94.2,Paper-reported
-Valence,Recall,94.8,Paper-reported
-Valence,Specificity,95.3,Paper-reported
-Valence,F1-score,94.5,Paper-reported
-Valence,AUC,96.1,Paper-reported
-Arousal,Accuracy,95.1,Paper-reported
-Arousal,Precision,94.6,Paper-reported
-Arousal,Recall,95.0,Paper-reported
-Arousal,Specificity,95.5,Paper-reported
-Arousal,F1-score,94.8,Paper-reported
-Arousal,AUC,96.4,Paper-reported
-Dominance,Accuracy,94.3,Paper-reported
-Dominance,Precision,93.8,Paper-reported
-Dominance,Recall,94.1,Paper-reported
-Dominance,Specificity,94.7,Paper-reported
-Dominance,F1-score,93.9,Paper-reported
-Dominance,AUC,95.6,Paper-reported
-Average,Accuracy,94.8,Paper-reported
-Average,Precision,94.2,Paper-reported
-Average,Recall,94.6,Paper-reported
-Average,Specificity,95.1,Paper-reported
-Average,F1-score,94.4,Paper-reported
-Average,AUC,96.0,Paper-reported
+﻿Category,Measure,Value (%)
+Model,EEG-only CNN,82.21
+Model,ECG-only CNN,85.62
+Model,EEG + ECG Fusion CNN,95.00
+VAD,Valence,95.0
+VAD,Arousal,95.1
+VAD,Dominance,94.3
+Overall,Accuracy,94.8
+Overall,Precision,94.2
+Overall,Recall,94.6
+Overall,Specificity,95.1
+Overall,F1-score,94.4
+Overall,AUC,96.0

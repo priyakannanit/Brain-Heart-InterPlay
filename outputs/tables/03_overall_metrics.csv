@@ -1,0 +1,7 @@
+﻿Metric,Value (%)
+Accuracy,94.8
+Precision,94.2
+Recall,94.6
+Specificity,95.1
+F1-score,94.4
+AUC,96.0

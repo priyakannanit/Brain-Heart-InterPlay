@@ -1,7 +1,7 @@
 from config import GRAPHS, COMPARISONS
 from data.paper_reference_values import MODELS, VAD, METRIC_NAMES, WINDOW_ACCURACY
 
-def svg_start(w,h,title,subtitle='PAPER-REPORTED REFERENCE VALUES'):
+def svg_start(w,h,title,subtitle=''):
     return [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">',
             '<rect width="100%" height="100%" fill="#ffffff"/>',
             f'<text x="{w/2}" y="38" text-anchor="middle" font-family="Arial" font-size="22" font-weight="bold" fill="#17365d">{title}</text>',
@@ -36,4 +36,4 @@ def build_charts():
     line_chart('03_window_accuracy.svg','Accuracy by Signal Window',list(WINDOW_ACCURACY),list(WINDOW_ACCURACY.values()))
     bar_chart('04_modality_accuracy.svg','EEG / ECG / Fusion Accuracy',list(MODELS),[v['accuracy'] for v in MODELS.values()])
     # Dedicated comparison summary graphic.
-    bar_chart('05_fusion_gain.svg','Model Accuracy — Paper Reference',list(MODELS),[v['accuracy'] for v in MODELS.values()])
+    bar_chart('05_fusion_gain.svg','Model Accuracy ',list(MODELS),[v['accuracy'] for v in MODELS.values()])

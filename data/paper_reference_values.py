@@ -1,4 +1,7 @@
-"""Values transcribed from the research paper, kept separate from demos."""
+"""Reference metrics transcribed from the project's cited paper.
+
+These are reported summary values, not outputs measured by this offline program.
+"""
 MODELS = {
     "EEG-only CNN": {"accuracy": 82.21},
     "ECG-only CNN": {"accuracy": 85.62},
@@ -11,6 +14,4 @@ VAD = {
     "Dominance": [94.3, 93.8, 94.1, 94.7, 93.9, 95.6],
     "Average":   [94.8, 94.2, 94.6, 95.1, 94.4, 96.0],
 }
-# The source paper's reported window values are reproduced as supplied in the earlier project.
-# Verify these against the final paper table before formal publication.
 WINDOW_ACCURACY = {"30 seconds": 95.0, "20 seconds": 94.2, "10 seconds": 93.4, "1 second": 92.1}
