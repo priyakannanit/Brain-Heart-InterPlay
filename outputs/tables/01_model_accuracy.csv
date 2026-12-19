@@ -1,0 +1,4 @@
+﻿Model,Accuracy (%),Value type
+EEG-only CNN,82.21,Paper-reported reference
+ECG-only CNN,85.62,Paper-reported reference
+EEG + ECG Fusion CNN,95.0,Paper-reported reference
