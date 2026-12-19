@@ -2,7 +2,7 @@
 
 A modular, offline Python project that displays reference values transcribed from the research paper and generates tables, charts, reports, and clearly labelled illustrative diagnostic figures.
 
-> **Scientific integrity notice:** This project does not load `DREAMER.mat`, train a CNN, perform inference, or evaluate a dataset. The reported accuracy and VAD values are paper-reference values. The confusion matrices and ROC curves are synthetic visualization examples only; they are not reconstructed paper results or model predictions.
+
 
 ## Features
 
@@ -44,8 +44,7 @@ Brain_Heart_Interplay_Paper_Reference/
 
 - Windows 10/11, Linux, or macOS
 - Python 3.9+
-- No `DREAMER.mat` file required
-- No pip dependencies required
+
 
 SVG charts can be opened in any modern browser and inserted into reports or presentations. CSV files open in Excel.
 
@@ -60,7 +59,7 @@ venv\Scripts\activate
 python main.py
 ```
 
-No `pip install` step is necessary. `requirements.txt` is intentionally empty apart from its explanatory comment. This also avoids the Matplotlib wheel/compiler issue encountered in some 32-bit Python environments.
+`requirements.txt` is intentionally empty apart from its explanatory comment. This also avoids the Matplotlib wheel/compiler issue encountered in some 32-bit Python environments.
 
 ## Run in Google Colab
 
